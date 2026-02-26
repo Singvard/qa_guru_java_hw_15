@@ -15,7 +15,7 @@ class UserTest extends BaseTest {
 
     @BeforeEach
     void setApiClient() {
-        userApi = new UserApiClient(requestSpec);
+        userApi = new UserApiClient();
     }
 
     @Test

@@ -1,8 +1,6 @@
 package api;
 
-import io.restassured.RestAssured;
 import io.restassured.response.Response;
-import io.restassured.specification.RequestSpecification;
 import models.User;
 import models.UserResponse;
 
@@ -11,12 +9,12 @@ import java.util.Map;
 
 public class UserApiClient extends ApiClient {
 
-    public UserApiClient(RequestSpecification requestSpec) {
-        super(requestSpec);
+    public UserApiClient() {
+        super();
     }
 
     public Response getUserPage(int page) {
-        return RestAssured.given(requestSpec)
+        return given()
                 .when()
                 .get("/users?page=" + page)
                 .then()
@@ -25,7 +23,7 @@ public class UserApiClient extends ApiClient {
     }
 
     public Response getUserById(int userId) {
-        return RestAssured.given(requestSpec)
+        return given()
                 .when()
                 .get("/users/" + userId)
                 .then()
@@ -34,7 +32,7 @@ public class UserApiClient extends ApiClient {
     }
 
     public Response createUser(Map<String, String> userData) {
-        return RestAssured.given(requestSpec)
+        return given()
                 .body(userData)
                 .when()
                 .post("/users")
@@ -44,7 +42,7 @@ public class UserApiClient extends ApiClient {
     }
 
     public Response updateUserByPut(int userId, Map<String, String> userData) {
-        return RestAssured.given(requestSpec)
+        return given()
                 .body(userData)
                 .when()
                 .put("/users/" + userId)
@@ -54,7 +52,7 @@ public class UserApiClient extends ApiClient {
     }
 
     public Response updateUserByPatch(int userId, Map<String, String> userData) {
-        return RestAssured.given(requestSpec)
+        return given()
                 .body(userData)
                 .when()
                 .patch("/users/" + userId)
@@ -64,7 +62,7 @@ public class UserApiClient extends ApiClient {
     }
 
     public Response deleteUser(int userId) {
-        return RestAssured.given(requestSpec)
+        return given()
                 .when()
                 .delete("/users/" + userId)
                 .then()

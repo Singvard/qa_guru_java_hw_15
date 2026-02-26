@@ -15,7 +15,7 @@ class AuthTest extends BaseTest {
 
     @BeforeEach
     void setApiClient() {
-        authApi = new AuthApiClient(requestSpec);
+        authApi = new AuthApiClient();
     }
 
     @Test
