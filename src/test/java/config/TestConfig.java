@@ -14,23 +14,26 @@ public class TestConfig {
         config = envConfig.withFallback(defaultConfig).resolve();
     }
 
-    public static String getBaseUrl() {
-        return config.getString("reqres.base.url");
+    public static String getBaseUrl(String service) {
+        return config.getString(service + ".base.url");
     }
 
-    public static String getApiBasePath() {
-        return config.getString("reqres.base.api-base-path");
+    public static String getApiBasePath(String service) {
+        return config.getString(service + ".base.api-base-path");
     }
 
-    public static String getApiKey() {
-        return config.getString("reqres.api-key");
+    public static String getApiKey(String service) {
+        final var path = service + ".api-key";
+        return config.hasPath(path)
+                ? config.getString(path)
+                : "";
     }
 
-    public static String getUserAgent() {
-        return config.getString("reqres.user-agent");
+    public static String getUserAgent(String service) {
+        return config.getString(service + ".user-agent");
     }
 
     public static boolean isLoggingEnabled() {
-        return config.getBoolean("reqres.logging.enabled");
+        return config.getBoolean("logging.enabled");
     }
 }

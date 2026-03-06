@@ -7,12 +7,19 @@ import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 
 import java.util.Map;
+import java.util.Objects;
 
 public abstract class ApiClient {
     protected final RequestSpecification requestSpec;
+    private final String service;
+
+    public ApiClient(String service) {
+        this.service = service;
+        this.requestSpec = buildSpec();
+    }
 
     public ApiClient() {
-        this.requestSpec = buildSpec();
+        this("reqres");
     }
 
     protected RequestSpecification given() {
@@ -20,14 +27,22 @@ public abstract class ApiClient {
     }
 
     private RequestSpecification buildSpec() {
+        final var userAgent = TestConfig.getUserAgent(service);
+        final var apiKey = TestConfig.getApiKey(service);
         var headers = Map.of(
-                "User-Agent", TestConfig.getUserAgent(),
-                "Accept", "application/json",
-                "x-api-key", TestConfig.getApiKey()
+                "User-Agent", userAgent,
+                "Accept", "application/json"
         );
+        if (Objects.nonNull(apiKey) && !apiKey.isBlank()) {
+            headers = Map.of(
+                    "User-Agent", userAgent,
+                    "Accept", "application/json",
+                    "x-api-key", apiKey
+            );
+        }
         return new RequestSpecBuilder()
-                .setBaseUri(TestConfig.getBaseUrl())
-                .setBasePath(TestConfig.getApiBasePath())
+                .setBaseUri(TestConfig.getBaseUrl(service))
+                .setBasePath(TestConfig.getApiBasePath(service))
                 .setContentType(ContentType.JSON)
                 .addHeaders(headers)
                 .build();
