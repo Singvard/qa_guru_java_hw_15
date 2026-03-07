@@ -1,5 +1,6 @@
-package api;
+package api.client;
 
+import config.Service;
 import io.restassured.response.Response;
 import models.User;
 import models.UserResponse;
@@ -10,7 +11,7 @@ import java.util.Map;
 public class UserApiClient extends ApiClient {
 
     public UserApiClient() {
-        super();
+        super(Service.REQRES);
     }
 
     public Response getUserPage(int page) {
