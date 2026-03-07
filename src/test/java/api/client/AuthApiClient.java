@@ -1,5 +1,6 @@
-package api;
+package api.client;
 
+import config.Service;
 import io.restassured.response.Response;
 
 import java.util.Map;
@@ -7,7 +8,7 @@ import java.util.Map;
 public class AuthApiClient extends ApiClient {
 
     public AuthApiClient() {
-        super();
+        super(Service.REQRES);
     }
 
     public Response register(Map<String, String> credentials) {
